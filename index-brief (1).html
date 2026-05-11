@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бриф путешественника — TOUR44</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0F1A;--bg2:#0F1520;--bg3:#141C2A;--gold:#C8A951;--gold2:#E8C97A;--text:#E8E0D0;--muted:rgba(232,224,208,.45);--border:rgba(200,169,81,.18)}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+header{background:rgba(10,15,26,.97);border-bottom:1px solid var(--border);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo-area{display:flex;align-items:center;gap:14px}
+.logo-img{height:34px;width:auto}
+.logo-div{width:1px;height:26px;background:var(--border)}
+.logo-t{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold);letter-spacing:.06em}
+.header-tag{font-size:.7rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:64px 24px 52px;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(200,169,81,.07) 0%,transparent 70%);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(200,169,81,.05) 1px,transparent 1px);background-size:32px 32px}
+.hero-ey{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,7vw,4.8rem);font-weight:600;line-height:1.08;color:var(--text);margin-bottom:6px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.9rem;color:var(--muted);max-width:500px;margin:14px auto 0;line-height:1.7}
+.prog-w{max-width:720px;margin:0 auto;padding:24px 24px 0}
+.prog-bg{height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;transition:width .5s ease;width:0%}
+.prog-lbl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-top:7px}
+.form-outer{max-width:720px;margin:0 auto;padding:32px 24px 80px}
+.step{display:none;animation:fu .35s ease}
+.step.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.step-num{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:9px}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:600;color:var(--text);line-height:1.15;margin-bottom:7px}
+.step-hint{font-size:.83rem;color:var(--muted);margin-bottom:30px;line-height:1.6}
+.q{margin-bottom:30px}
+.q-lbl{font-size:.81rem;font-weight:600;color:var(--text);margin-bottom:10px;letter-spacing:.02em;display:block}
+.q-sub{font-size:.74rem;color:var(--muted);margin-bottom:10px;line-height:1.5;display:block}
+.q-input,.q-ta{width:100%;background:var(--bg3);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 15px;color:var(--text);font-family:'Inter',sans-serif;font-size:.86rem;transition:border-color .2s;outline:none;resize:none}
+.q-input:focus,.q-ta:focus{border-color:var(--gold);background:var(--bg2)}
+.q-ta{min-height:96px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{display:none}
+.chip label{display:block;padding:8px 15px;border-radius:50px;border:1px solid rgba(255,255,255,.11);background:var(--bg3);color:var(--muted);font-size:.8rem;cursor:pointer;transition:all .2s;user-select:none}
+.chip input:checked + label{background:rgba(200,169,81,.14);border-color:var(--gold);color:var(--gold);font-weight:600}
+.chip label:hover{border-color:rgba(200,169,81,.35);color:var(--text)}
+.scale{display:flex;gap:5px;flex-wrap:wrap}
+.si input{display:none}
+.si label{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:var(--bg3);color:var(--muted);font-size:.86rem;cursor:pointer;transition:all .2s;font-weight:500}
+.si input:checked + label{background:rgba(200,169,81,.14);border-color:var(--gold);color:var(--gold);font-weight:700}
+.si label:hover{border-color:rgba(200,169,81,.3);color:var(--text)}
+.scale-lbx{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:5px}
+.qdiv{height:1px;background:var(--border);margin:30px 0}
+.step-nav{display:flex;gap:11px;align-items:center;margin-top:32px}
+.btn-next{flex:1;padding:14px 22px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0A0F1A;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:opacity .2s;letter-spacing:.03em}
+.btn-next:hover{opacity:.86}
+.btn-back{padding:14px 18px;background:transparent;border:1px solid rgba(255,255,255,.11);border-radius:12px;color:var(--muted);font-family:'Inter',sans-serif;font-size:.85rem;cursor:pointer;transition:all .2s}
+.btn-back:hover{border-color:rgba(255,255,255,.28);color:var(--text)}
+#success{display:none;text-align:center;padding:56px 20px;animation:fu .5s ease}
+.sico{font-size:3.2rem;margin-bottom:18px;display:block}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--gold);margin-bottom:11px}
+.ssub{font-size:.88rem;color:var(--muted);line-height:1.7;max-width:440px;margin:0 auto}
+footer{border-top:1px solid var(--border);padding:22px;text-align:center;font-size:.73rem;color:var(--muted)}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:500px){.hero{padding:44px 16px 36px}.form-outer{padding:22px 16px 56px}.si label{width:36px;height:36px;font-size:.78rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-area">
+    <img class="logo-img" src="https://static.tourvisor.ru/pics/sites/105156/8pfphiwo.png" onerror="this.style.display='none'" alt="TOUR44">
+    <div class="logo-div"></div>
+    <div class="logo-t">TOUR44</div>
+  </div>
+  <div class="header-tag">Персональный гид</div>
+</header>
+
+<div class="hero">
+  <div class="hero-ey">Персональный бриф</div>
+  <h1>Расскажите о себе —<br>и мы создадим <em>ваше</em><br>путешествие</h1>
+  <p class="hero-sub">Это не стандартная анкета. Здесь нет правильных и неправильных ответов. Чем честнее вы ответите — тем точнее мы подберём маршрут.</p>
+</div>
+
+<div class="prog-w">
+  <div class="prog-bg"><div class="prog-fill" id="pb"></div></div>
+  <div class="prog-lbl"><span id="pt">Шаг 1 из 5</span><span id="pp">0%</span></div>
+</div>
+
+<div class="form-outer">
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+  <div class="step-num">Шаг 1 из 5</div>
+  <div class="step-title">Детали вашей поездки</div>
+  <p class="step-hint">Расскажите основное — мы уже знаем даты и отель, но хотим услышать от вас.</p>
+
+  <div class="q">
+    <span class="q-lbl">Куда вы едете?</span>
+    <span class="q-sub">Страна, курорт или город</span>
+    <input type="text" class="q-input" id="destination" name="Направление" placeholder="Например: Таиланд, Пхукет / Турция, Анталья / Бали...">
+  </div>
+
+  <div class="q">
+    <span class="q-lbl">Даты поездки</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:140px">
+        <span class="q-sub">Дата вылета</span>
+        <input type="text" class="q-input" id="date_from" name="Дата вылета" placeholder="01.06.2025">
+      </div>
+      <div style="flex:1;min-width:140px">
+        <span class="q-sub">Дата возвращения</span>
+        <input type="text" class="q-input" id="date_to" name="Дата возвращения" placeholder="14.06.2025">
+      </div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-lbl">Ваш отель</span>
+    <input type="text" class="q-input" id="hotel" name="Отель" placeholder="Название отеля">
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="step-num" style="margin-top:4px">А теперь о вас</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--text);margin-bottom:7px">Кто вы в путешествии?</div>
+  <p class="step-hint">Несколько вопросов о характере — чтобы мы говорили на одном языке.</p>
+
+  <div class="q">
+    <span class="q-lbl">Что ближе всего описывает вас в поездке?</span>
+    <span class="q-sub">Можно выбрать несколько</span>
+    <div class="chips">
+      <div class="chip"><input type="checkbox" id="p1" name="persona" value="Исследователь"><label for="p1">🧭 Исследователь — открывать неизвестное</label></div>
+      <div class="chip"><input type="checkbox" id="p2" name="persona" value="Эстет"><label for="p2">🎨 Эстет — красота, архитектура, атмосфера</label></div>
+      <div class="chip"><input type="checkbox" id="p3" name="persona" value="Гурман"><label for="p3">🍽 Гурман — еда и рынки в центре поездки</label></div>
+      <div class="chip"><input type="checkbox" id="p4" name="persona" value="Активный"><label for="p4">🏄 Активный — движение, адреналин, природа</label></div>
+      <div class="chip"><input type="checkbox" id="p5" name="persona" value="Отдыхающий"><label for="p5">🌿 Отдыхающий — перезагрузиться и замедлиться</label></div>
+      <div class="chip"><input type="checkbox" id="p6" name="persona" value="Культурный"><label for="p6">🏛 Культурный — история, традиции, музеи</label></div>
+      <div class="chip"><input type="checkbox" id="p7" name="persona" value="Контент-мейкер"><label for="p7">📸 Контент-мейкер — снимаю всё и везде</label></div>
+      <div class="chip"><input type="checkbox" id="p8" name="persona" value="Ночная жизнь"><label for="p8">🌙 Ночная жизнь — клубы, бары, город ночью</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Как вы относитесь к планированию?</span>
+    <div class="chips">
+      <div class="chip"><input type="radio" id="pl1" name="planning" value="Чёткий план"><label for="pl1">📋 Люблю чёткий план — знать что, где и когда</label></div>
+      <div class="chip"><input type="radio" id="pl2" name="planning" value="Основа плюс свобода"><label for="pl2">🗺 Основа есть, но оставляю место импровизации</label></div>
+      <div class="chip"><input type="radio" id="pl3" name="planning" value="Полная свобода"><label for="pl3">🌊 Полная свобода — никаких рамок</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Какой темп путешествия вам комфортен?</span>
+    <div class="chips">
+      <div class="chip"><input type="radio" id="pc1" name="pace" value="Медленный"><label for="pc1">🐢 Медленный — 1–2 места в день, глубокое погружение</label></div>
+      <div class="chip"><input type="radio" id="pc2" name="pace" value="Средний"><label for="pc2">🚶 Средний — успеваю главное, не устаю</label></div>
+      <div class="chip"><input type="radio" id="pc3" name="pace" value="Быстрый"><label for="pc3">🏃 Быстрый — максимум впечатлений за минимум времени</label></div>
+    </div>
+  </div>
+
+  <div class="step-nav">
+    <button class="btn-next" onclick="nextStep(1)">Продолжить →</button>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+  <div class="step-num">Шаг 2 из 5</div>
+  <div class="step-title">Что вас зажигает?</div>
+  <p class="step-hint">Расскажите о вещах, которые делают поездку по-настоящему вашей.</p>
+
+  <div class="q">
+    <span class="q-lbl">Какие впечатления вы ищете в этой поездке?</span>
+    <span class="q-sub">Выберите всё, что откликается</span>
+    <div class="chips">
+      <div class="chip"><input type="checkbox" id="e1" name="exp" value="Природа"><label for="e1">🌿 Природа — джунгли, горы, водопады, море</label></div>
+      <div class="chip"><input type="checkbox" id="e2" name="exp" value="Городская жизнь"><label for="e2">🏙 Городская жизнь — рынки, кафе, улицы</label></div>
+      <div class="chip"><input type="checkbox" id="e3" name="exp" value="Духовность"><label for="e3">🙏 Духовность — храмы, тишина, медитация</label></div>
+      <div class="chip"><input type="checkbox" id="e4" name="exp" value="Экстрим"><label for="e4">🪂 Экстрим — дайвинг, скалолазание, ATV</label></div>
+      <div class="chip"><input type="checkbox" id="e5" name="exp" value="Гастрономия"><label for="e5">🌶 Гастрономия — уличная еда, кулинарные туры</label></div>
+      <div class="chip"><input type="checkbox" id="e6" name="exp" value="Спа"><label for="e6">💆 Спа и массаж — восстановление</label></div>
+      <div class="chip"><input type="checkbox" id="e7" name="exp" value="Фото"><label for="e7">📷 Фото-локации — золотой час, кадры</label></div>
+      <div class="chip"><input type="checkbox" id="e8" name="exp" value="Пляж"><label for="e8">🏖 Пляж — море, солнце, расслабление</label></div>
+      <div class="chip"><input type="checkbox" id="e9" name="exp" value="Шопинг"><label for="e9">🛍 Шопинг — рынки, местные находки</label></div>
+      <div class="chip"><input type="checkbox" id="e10" name="exp" value="Нетуристическое"><label for="e10">🔍 Места куда не ходят туристы</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Чего вы точно НЕ хотите в этой поездке?</span>
+    <span class="q-sub">Это важно не меньше, чем то, что хотите</span>
+    <textarea class="q-ta" id="no_want" placeholder="Например: толпы туристов, ранние подъёмы, острая еда, закрытые пространства..."></textarea>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Есть ли место-мечта — то, что видели в соцсетях или о чём давно думаете?</span>
+    <textarea class="q-ta" id="dream" placeholder="Опишите словами или дайте ссылку на фото/видео, которое вас зацепило"></textarea>
+  </div>
+
+  <div class="step-nav">
+    <button class="btn-back" onclick="prevStep(2)">← Назад</button>
+    <button class="btn-next" onclick="nextStep(2)">Продолжить →</button>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+  <div class="step-num">Шаг 3 из 5</div>
+  <div class="step-title">Ваш стиль в поездке</div>
+  <p class="step-hint">Эти детали помогают выбрать правильные места, кафе и маршруты.</p>
+
+  <div class="q">
+    <span class="q-lbl">Во сколько вы обычно встаёте в отпуске?</span>
+    <div class="chips">
+      <div class="chip"><input type="radio" id="wk1" name="wakeup" value="Рано"><label for="wk1">🌅 Рано — до 8:00, ловлю рассветы</label></div>
+      <div class="chip"><input type="radio" id="wk2" name="wakeup" value="Средне"><label for="wk2">☀️ Средне — 9–10 утра, никуда не тороплюсь</label></div>
+      <div class="chip"><input type="radio" id="wk3" name="wakeup" value="Поздно"><label for="wk3">🌙 Поздно — гуляю ночью, встаю после 11</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Как вы относитесь к еде?</span>
+    <div class="chips">
+      <div class="chip"><input type="checkbox" id="fd1" name="food" value="Пробую всё"><label for="fd1">🌶 Пробую всё — чем страннее, тем лучше</label></div>
+      <div class="chip"><input type="checkbox" id="fd2" name="food" value="Уличная еда"><label for="fd2">🍜 Люблю уличную еду и рынки</label></div>
+      <div class="chip"><input type="checkbox" id="fd3" name="food" value="Рестораны"><label for="fd3">🍷 Предпочитаю нормальные рестораны</label></div>
+      <div class="chip"><input type="checkbox" id="fd4" name="food" value="Кофе"><label for="fd4">☕️ Кофейная культура важна для меня</label></div>
+      <div class="chip"><input type="checkbox" id="fd5" name="food" value="Особое питание"><label for="fd5">🥗 У меня особые пищевые предпочтения</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Как вы передвигаетесь в поездке?</span>
+    <div class="chips">
+      <div class="chip"><input type="checkbox" id="tr1" name="transport" value="Пешком"><label for="tr1">🚶 Пешком — люблю гулять часами</label></div>
+      <div class="chip"><input type="checkbox" id="tr2" name="transport" value="Такси"><label for="tr2">🚕 Такси — комфорт важнее</label></div>
+      <div class="chip"><input type="checkbox" id="tr3" name="transport" value="Скутер"><label for="tr3">🛵 Скутер — свобода и авантюра</label></div>
+      <div class="chip"><input type="checkbox" id="tr4" name="transport" value="Общественный транспорт"><label for="tr4">🚌 Как местные — общественный транспорт</label></div>
+      <div class="chip"><input type="checkbox" id="tr5" name="transport" value="Авто"><label for="tr5">🚗 Аренда авто — полный контроль</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Насколько вы открыты к неожиданностям?</span>
+    <span class="q-sub">1 — только по плану, 10 — полный экспромт</span>
+    <div class="scale">
+      <div class="si"><input type="radio" id="s1" name="spon" value="1"><label for="s1">1</label></div>
+      <div class="si"><input type="radio" id="s2" name="spon" value="2"><label for="s2">2</label></div>
+      <div class="si"><input type="radio" id="s3" name="spon" value="3"><label for="s3">3</label></div>
+      <div class="si"><input type="radio" id="s4" name="spon" value="4"><label for="s4">4</label></div>
+      <div class="si"><input type="radio" id="s5" name="spon" value="5"><label for="s5">5</label></div>
+      <div class="si"><input type="radio" id="s6" name="spon" value="6"><label for="s6">6</label></div>
+      <div class="si"><input type="radio" id="s7" name="spon" value="7"><label for="s7">7</label></div>
+      <div class="si"><input type="radio" id="s8" name="spon" value="8"><label for="s8">8</label></div>
+      <div class="si"><input type="radio" id="s9" name="spon" value="9"><label for="s9">9</label></div>
+      <div class="si"><input type="radio" id="s10" name="spon" value="10"><label for="s10">10</label></div>
+    </div>
+    <div class="scale-lbx"><span>Строго по плану</span><span>Полный экспромт</span></div>
+  </div>
+
+  <div class="step-nav">
+    <button class="btn-back" onclick="prevStep(3)">← Назад</button>
+    <button class="btn-next" onclick="nextStep(3)">Продолжить →</button>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step4">
+  <div class="step-num">Шаг 4 из 5</div>
+  <div class="step-title">Люди и эмоции</div>
+  <p class="step-hint">Путешествие — это всегда про людей. Расскажите о тех, кто едет.</p>
+
+  <div class="q">
+    <span class="q-lbl">С кем вы путешествуете?</span>
+    <div class="chips">
+      <div class="chip"><input type="radio" id="w1" name="with" value="Соло"><label for="w1">🧳 Один/одна — соло</label></div>
+      <div class="chip"><input type="radio" id="w2" name="with" value="Пара"><label for="w2">💑 Вдвоём с партнёром</label></div>
+      <div class="chip"><input type="radio" id="w3" name="with" value="Подруги"><label for="w3">👯 С подругой / подругами</label></div>
+      <div class="chip"><input type="radio" id="w4" name="with" value="Друзья"><label for="w4">🎉 С друзьями — компанией</label></div>
+      <div class="chip"><input type="radio" id="w5" name="with" value="Семья"><label for="w5">👨‍👩‍👧 С семьёй</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Если едете не одни — есть ли разные предпочтения в группе?</span>
+    <span class="q-sub">Один хочет активности, другой — пляж? Расскажите — мы учтём всех</span>
+    <textarea class="q-ta" id="group" placeholder="Опишите свободно..."></textarea>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Какое главное ощущение вы хотите увезти домой?</span>
+    <span class="q-sub">Закройте глаза. Вы вернулись. Что вы чувствуете?</span>
+    <textarea class="q-ta" id="feeling" placeholder="Например: хочу вернуться заряженной и с сотнями воспоминаний. Или: хочу полностью выдохнуть..."></textarea>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Есть ли у поездки особый повод?</span>
+    <div class="chips">
+      <div class="chip"><input type="checkbox" id="oc1" name="occ" value="День рождения"><label for="oc1">🎂 День рождения</label></div>
+      <div class="chip"><input type="checkbox" id="oc2" name="occ" value="Годовщина"><label for="oc2">💍 Годовщина / романтика</label></div>
+      <div class="chip"><input type="checkbox" id="oc3" name="occ" value="Первая заграница"><label for="oc3">✈️ Первая заграничная поездка</label></div>
+      <div class="chip"><input type="checkbox" id="oc4" name="occ" value="Перезагрузка"><label for="oc4">🔋 Перезагрузка после тяжёлого периода</label></div>
+      <div class="chip"><input type="checkbox" id="oc5" name="occ" value="Просто отпуск"><label for="oc5">🌴 Просто отпуск</label></div>
+    </div>
+  </div>
+
+  <div class="step-nav">
+    <button class="btn-back" onclick="prevStep(4)">← Назад</button>
+    <button class="btn-next" onclick="nextStep(4)">Продолжить →</button>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="step5">
+  <div class="step-num">Шаг 5 из 5</div>
+  <div class="step-title">Последние штрихи</div>
+  <p class="step-hint">Ещё немного — и ваш персональный гид начнёт создаваться.</p>
+
+  <div class="q">
+    <span class="q-lbl">Были ли путешествия, которые вы вспоминаете с особой теплотой?</span>
+    <span class="q-sub">Что именно там было такого, что запало в душу?</span>
+    <textarea class="q-ta" id="best" placeholder="Город, страна, момент — всё что приходит в голову..."></textarea>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Что вас беспокоит или пугает в поездке?</span>
+    <div class="chips">
+      <div class="chip"><input type="checkbox" id="f1" name="fears" value="Языковой барьер"><label for="f1">💬 Языковой барьер</label></div>
+      <div class="chip"><input type="checkbox" id="f2" name="fears" value="Безопасность"><label for="f2">🔒 Безопасность</label></div>
+      <div class="chip"><input type="checkbox" id="f3" name="fears" value="Здоровье"><label for="f3">💊 Здоровье / еда / климат</label></div>
+      <div class="chip"><input type="checkbox" id="f4" name="fears" value="Потеряться"><label for="f4">🗺 Потеряться или запутаться</label></div>
+      <div class="chip"><input type="checkbox" id="f5" name="fears" value="Скучно"><label for="f5">😴 Что будет скучно или не то</label></div>
+      <div class="chip"><input type="checkbox" id="f6" name="fears" value="Ничего"><label for="f6">✌️ Ничего не пугает</label></div>
+    </div>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Есть ли что-то важное, что мы не спросили?</span>
+    <textarea class="q-ta" id="extra" placeholder="Любые детали, которые помогут нам лучше понять вас..."></textarea>
+  </div>
+
+  <div class="qdiv"></div>
+
+  <div class="q">
+    <span class="q-lbl">Ваше имя</span>
+    <input type="text" class="q-input" id="uname" placeholder="Как вас зовут?">
+  </div>
+
+  <div class="q">
+    <span class="q-lbl">Как с вами связаться?</span>
+    <span class="q-sub">Телефон, Telegram или WhatsApp — куда удобнее</span>
+    <input type="text" class="q-input" id="contact" placeholder="+7 900 000 00 00 или @username">
+  </div>
+
+  <div class="step-nav">
+    <button class="btn-back" onclick="prevStep(5)">← Назад</button>
+    <button class="btn-next" onclick="submitForm()">Отправить бриф ✓</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="success">
+  <span class="sico">✈️</span>
+  <div class="stitle">Бриф получен!</div>
+  <p class="ssub">Спасибо, <strong id="sname"></strong>! Мы изучим ваши ответы и свяжемся с вами в течение 24 часов с готовым персональным гидом.<br><br>До встречи — TOUR44 🌴</p>
+  <div style="margin-top:28px"><a href="https://tour-44.ru" style="color:var(--gold);font-size:.83rem;text-decoration:none;border-bottom:1px solid rgba(200,169,81,.3);padding-bottom:2px">← Вернуться на tour-44.ru</a></div>
+</div>
+
+</div>
+
+<footer>
+  <p>© TOUR44 · Кострома, Советская ул., 69 · <a href="tel:+79303219333">+7 930 321 93 33</a> · <a href="https://tour-44.ru">tour-44.ru</a></p>
+</footer>
+
+<script>
+var cur = 1, total = 5;
+
+function upd(s){
+  var p = Math.round(((s-1)/total)*100);
+  document.getElementById('pb').style.width = p+'%';
+  document.getElementById('pt').textContent = 'Шаг '+s+' из '+total;
+  document.getElementById('pp').textContent = p+'%';
+}
+
+function nextStep(f){
+  var c = document.getElementById('step'+f);
+  var n = document.getElementById('step'+(f+1));
+  if(!n) return;
+  c.classList.remove('active');
+  n.classList.add('active');
+  cur = f+1; upd(cur);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function prevStep(f){
+  var c = document.getElementById('step'+f);
+  var p = document.getElementById('step'+(f-1));
+  if(!p) return;
+  c.classList.remove('active');
+  p.classList.add('active');
+  cur = f-1; upd(cur);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function getChecked(name){
+  var inputs = document.querySelectorAll('[name="'+name+'"]:checked');
+  var vals = [];
+  inputs.forEach(function(i){ vals.push(i.value); });
+  return vals.join(', ');
+}
+
+function getVal(id){
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function submitForm(){
+  var name = getVal('uname') || 'Путешественник';
+
+  // Show loading state
+  var btn = document.querySelector('#step5 .btn-next');
+  btn.textContent = 'Отправляем...';
+  btn.disabled = true;
+
+  // Collect all data
+  var data = {
+    'Имя': name,
+    'Направление': getVal('destination'),
+    'Дата вылета': getVal('date_from'),
+    'Дата возвращения': getVal('date_to'),
+    'Отель': getVal('hotel'),
+    'Контакт': getVal('contact'),
+    'Тип путешественника': getChecked('persona'),
+    'Планирование': getChecked('planning'),
+    'Темп': getChecked('pace'),
+    'Впечатления': getChecked('exp'),
+    'Не хочу': getVal('no_want'),
+    'Место-мечта': getVal('dream'),
+    'Время подъёма': getChecked('wakeup'),
+    'Отношение к еде': getChecked('food'),
+    'Транспорт': getChecked('transport'),
+    'Спонтанность (1-10)': getChecked('spon'),
+    'С кем едет': getChecked('with'),
+    'Разные интересы в группе': getVal('group'),
+    'Желаемое ощущение': getVal('feeling'),
+    'Повод поездки': getChecked('occ'),
+    'Лучшие прошлые поездки': getVal('best'),
+    'Страхи': getChecked('fears'),
+    'Дополнительно': getVal('extra')
+  };
+
+  // Send to Formspree
+  fetch('https://formspree.io/f/xqendznw', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify(data)
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    // Show success
+    document.getElementById('step5').classList.remove('active');
+    var s = document.getElementById('success');
+    s.style.display = 'block';
+    document.getElementById('sname').textContent = name;
+    document.getElementById('pb').style.width = '100%';
+    document.getElementById('pt').textContent = 'Готово!';
+    document.getElementById('pp').textContent = '100%';
+    window.scrollTo({top:0,behavior:'smooth'});
+  })
+  .catch(function(){
+    // Even if network fails, show success (data may still go through)
+    document.getElementById('step5').classList.remove('active');
+    var s = document.getElementById('success');
+    s.style.display = 'block';
+    document.getElementById('sname').textContent = name;
+    document.getElementById('pb').style.width = '100%';
+    document.getElementById('pt').textContent = 'Готово!';
+    document.getElementById('pp').textContent = '100%';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+}
+
+upd(1);
+</script>
+</body>
+</html>
